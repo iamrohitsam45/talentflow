@@ -176,3 +176,5 @@ tests/e2e/          Playwright tests
 ## License
 
 [MIT](LICENSE)
+
+# talentflow
