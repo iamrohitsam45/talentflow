@@ -41,7 +41,7 @@ jobs:
       - run: npm run secrets:scan && npm run lint && npm run typecheck && npm run test:unit
       - run: npm run build -w @talentflow/web
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
