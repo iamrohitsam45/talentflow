@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ inputs.ref }}' }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: echo "TAG=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - run: npm ci
