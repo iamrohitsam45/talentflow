@@ -1,5 +1,13 @@
 import type { Server as HttpServer } from 'node:http';
-import { can, recruitingRoom, userRoom, type Env, type Logger, type Services } from '@talentflow/server-core';
+import {
+  can,
+  recruitingRoom,
+  userRoom,
+  watchRedis,
+  type Env,
+  type Logger,
+  type Services,
+} from '@talentflow/server-core';
 import { createAdapter } from '@socket.io/redis-adapter';
 import type { Redis } from 'ioredis';
 import { Server } from 'socket.io';
@@ -7,7 +15,7 @@ import type { Authenticator } from './middleware/auth';
 
 const REAUTH_MS = 30 * 60_000;
 
-export function createSocketServer(http: HttpServer, env: Env, redis: Redis | null) {
+export function createSocketServer(http: HttpServer, env: Env, redis: Redis | null, logger: Logger) {
   const io = new Server(http, {
     path: '/socket.io',
     cors: { origin: env.WEB_ORIGIN, credentials: true },
@@ -15,7 +23,10 @@ export function createSocketServer(http: HttpServer, env: Env, redis: Redis | nu
     serveClient: false,
   });
   // Every API task and the worker share one event bus.
-  if (redis) io.adapter(createAdapter(redis.duplicate(), redis.duplicate()));
+  if (redis) {
+    const channel = (purpose: string) => watchRedis(redis.duplicate(), logger, purpose);
+    io.adapter(createAdapter(channel('live updates, sending'), channel('live updates, receiving')));
+  }
   return io;
 }
 export function attachSocketAuth(io: Server, o: { authenticator: Authenticator; services: Services; logger: Logger }) {

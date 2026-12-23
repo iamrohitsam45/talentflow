@@ -14,10 +14,10 @@
   ],
   "scripts": {
     "setup": "node scripts/setup.mjs",
-    "infra:up": "docker compose up -d --wait mongo redis",
-    "infra:down": "docker compose down",
+    "infra:up": "node scripts/services.mjs",
+    "infra:down": "node scripts/services.mjs --stop",
     "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
-    "dev": "concurrently -k -n api,worker,web -c blue,magenta,green \"npm run dev -w @talentflow/api\" \"npm run dev -w @talentflow/worker\" \"npm run dev -w @talentflow/web\"",
+    "dev": "node scripts/services.mjs && concurrently -k -n api,worker,web -c blue,magenta,green \"npm run dev -w @talentflow/api\" \"npm run dev -w @talentflow/worker\" \"npm run dev -w @talentflow/web\"",
     "build": "npm run build -w @talentflow/api && npm run build -w @talentflow/worker && npm run build -w @talentflow/web",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.tools.json --noEmit",
     "lint": "eslint . --max-warnings 0",

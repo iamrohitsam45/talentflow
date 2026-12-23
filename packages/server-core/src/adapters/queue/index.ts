@@ -32,13 +32,29 @@ const run = (handlers: JobHandlers, name: string, payload: unknown): Promise<voi
 
 /* ---- BullMQ (local, EC2) */
 const QUEUE = 'talentflow';
-export const createRedis = (url: string): Redis =>
-  new Redis(url, { maxRetriesPerRequest: null, enableReadyCheck: true });
+/** Says once that Redis is unreachable and once that it is back, instead of on every retry. */
+export function watchRedis(client: Redis, logger: Logger, purpose: string): Redis {
+  let down = false;
+  client.on('error', (e: Error & { code?: string }) => {
+    if (!down) logger.error({ purpose, reason: e.code ?? e.message }, 'redis is unreachable, retrying');
+    down = true;
+  });
+  client.on('ready', () => {
+    if (down) logger.info({ purpose }, 'redis is back');
+    down = false;
+  });
+  return client;
+}
+export const createRedis = (url: string, logger: Logger, purpose: string): Redis =>
+  watchRedis(new Redis(url, { maxRetriesPerRequest: null, enableReadyCheck: true }), logger, purpose);
+const isConnectionError = (e: Error & { code?: string }) =>
+  ['ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'ETIMEDOUT', 'EPIPE'].includes(e.code ?? '') ||
+  /connection is closed/i.test(e.message);
 
 export class BullQueue implements JobQueue {
   readonly name = 'bullmq';
   private readonly queue: Queue;
-  constructor(connection: Redis) {
+  constructor(connection: Redis, logger: Logger) {
     this.queue = new Queue(QUEUE, {
       connection,
       defaultJobOptions: {
@@ -47,6 +63,9 @@ export class BullQueue implements JobQueue {
         removeOnComplete: { age: 86_400, count: 1000 },
         removeOnFail: { age: 14 * 86_400 },
       },
+    });
+    this.queue.on('error', (err) => {
+      if (!isConnectionError(err)) logger.error({ reason: err.message }, 'queue error');
     });
   }
   async enqueue<K extends JobName>(name: K, payload: JobPayloads[K]) {
@@ -81,7 +100,10 @@ export function startBullConsumer(o: {
   worker.on('failed', (job, err) =>
     o.logger.error({ job: job?.name, id: job?.id, attempt: job?.attemptsMade, reason: err.message }, 'job failed'),
   );
-  worker.on('error', (err) => o.logger.error({ reason: err.message }, 'worker error'));
+  worker.on('error', (err) => {
+    // `watchRedis` already reports lost connections.
+    if (!isConnectionError(err)) o.logger.error({ reason: err.message }, 'worker error');
+  });
   return { close: () => worker.close() };
 }
 

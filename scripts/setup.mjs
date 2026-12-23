@@ -1,4 +1,4 @@
-// First-time setup: check Node, create .env, start MongoDB and Redis, load demo data.
+// First-time setup: check Node, create .env, start MongoDB and Redis, load demo data. Safe to run again.
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync } from 'node:fs';
 
@@ -11,14 +11,11 @@ if (!existsSync('.env')) {
   copyFileSync('.env.example', '.env');
   console.log('Created .env from .env.example');
 }
-const run = (c) => execSync(c, { stdio: 'inherit' });
 try {
-  run('docker compose up -d --wait mongo redis');
+  execSync('node scripts/services.mjs', { stdio: 'inherit' });
+  execSync('npm run seed', { stdio: 'inherit' });
 } catch {
-  console.error(
-    '\nCould not start MongoDB and Redis. Start Docker Desktop and run this again, or set MONGODB_URI and REDIS_URL in .env to your own servers.',
-  );
+  console.error('Setup did not finish. Fix the problem above and run "npm run setup" again.');
   process.exit(1);
 }
-run('npm run seed');
 console.log('\nReady. Run "npm run dev", then open http://localhost:5173');

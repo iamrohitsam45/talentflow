@@ -21,8 +21,8 @@ await ensureIndexes();
 // Socket.IO wraps the request listener that exists when it attaches, so the app is delegated to here.
 let handle: RequestListener = (_req, res) => void res.writeHead(503).end();
 const http = createServer((req, res) => handle(req, res));
-const socketRedis = env.REDIS_URL ? createRedis(env.REDIS_URL) : null;
-const io = createSocketServer(http, env, socketRedis);
+const socketRedis = env.REDIS_URL ? createRedis(env.REDIS_URL, logger, 'live updates') : null;
+const io = createSocketServer(http, env, socketRedis, logger);
 const { deps, redis } = createDeps(env, logger, new SocketPublisher(io));
 const { app, services, authenticator } = createApp({
   deps,

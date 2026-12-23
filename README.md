@@ -55,7 +55,18 @@ Organizations post jobs, review applications on a shared board, schedule intervi
 
 ## Run it locally
 
-You need [Node 22.22 or newer](https://nodejs.org) and [Docker Desktop](https://www.docker.com/products/docker-desktop/). No paid accounts are needed.
+You need [Node 22.22 or newer](https://nodejs.org) and **either** [Docker Desktop](https://www.docker.com/products/docker-desktop/) **or** MongoDB and Redis installed. No paid accounts are needed.
+
+Without Docker, on a Mac with Homebrew:
+
+```bash
+brew tap mongodb/brew
+brew install mongodb-community redis
+```
+
+There is no need to start them. The commands below do that, and keep their data in `.data/`. If you already run MongoDB for something else, it is left alone and TalentFlow uses its own on port 27117.
+
+Then:
 
 ```bash
 npm install
@@ -76,14 +87,14 @@ Open <http://localhost:5173> and choose a demo account on the sign-in page.
 
 API documentation is at <http://localhost:4000/api/docs>.
 
-| Command                   | What it does                                  |
-| ------------------------- | --------------------------------------------- |
-| `npm run infra:up`        | Start MongoDB and Redis again after a reboot  |
-| `npm run seed -- --reset` | Erase the local database and reload demo data |
-| `npm run build`           | Production builds of all three apps           |
-| `npm run analyze`         | Bundle size report in `apps/web/stats.html`   |
-| `npm run openapi`         | Regenerate `docs/API.md`                      |
-| `npm run screenshots`     | Retake the screenshots                        |
+| Command                   | What it does                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `npm run infra:up`        | Start MongoDB and Redis (`npm run dev` also does this). `infra:down` stops them |
+| `npm run seed -- --reset` | Erase the local database and reload demo data                                   |
+| `npm run build`           | Production builds of all three apps                                             |
+| `npm run analyze`         | Bundle size report in `apps/web/stats.html`                                     |
+| `npm run openapi`         | Regenerate `docs/API.md`                                                        |
+| `npm run screenshots`     | Retake the screenshots                                                          |
 
 ### Use real services
 
@@ -153,14 +164,14 @@ tests/e2e/          Playwright tests
 
 ## Troubleshooting
 
-| Problem                                                 | Fix                                                                                                              |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Transaction numbers are only allowed on a replica set` | MongoDB was started without `--replSet`. Use `npm run infra:up`, or an Atlas cluster                             |
-| `getaddrinfo ENOTFOUND mongo`                           | Add `directConnection=true` to `MONGODB_URI`                                                                     |
-| Port 27017 or 6379 is in use                            | Stop the other MongoDB or Redis, or change the ports in `docker-compose.yml` and `.env`                          |
-| Uploads stay on “Security check in progress”            | The worker is not running. `npm run dev` starts it. Service health in the admin area shows its last sign of life |
-| “Development auth cannot run in production”             | Expected. Set `AUTH_MODE=clerk`                                                                                  |
-| Invalid environment configuration                       | The message names each variable. Compare with `.env.example`                                                     |
+| Problem                                      | Fix                                                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ECONNREFUSED` on port 6379 or 27017         | Redis or MongoDB is not running. `npm run infra:up` starts them, or says what to install                         |
+| “MongoDB must be a replica set”              | You are using a plain MongoDB. `npm run infra:up` sets up a suitable one beside it                               |
+| `getaddrinfo ENOTFOUND mongo`                | Add `directConnection=true` to `MONGODB_URI`                                                                     |
+| Uploads stay on “Security check in progress” | The worker is not running. `npm run dev` starts it. Service health in the admin area shows its last sign of life |
+| “Development auth cannot run in production”  | Expected. Set `AUTH_MODE=clerk`                                                                                  |
+| Invalid environment configuration            | The message names each variable. Compare with `.env.example`                                                     |
 
 ## License
 

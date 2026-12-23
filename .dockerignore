@@ -5,6 +5,7 @@
 **/.env*
 !.env.example
 .storage
+.data
 playwright-report
 test-results
 infrastructure

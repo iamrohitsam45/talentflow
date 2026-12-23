@@ -633,6 +633,12 @@ export async function connectDatabase(uri: string, maxPoolSize: number): Promise
     // Otherwise a missing optional field is stored as null and fails validation when it is sent back.
     ignoreUndefined: true,
   });
+  // A standalone server connects normally, then fails on the first transaction. Say so at startup.
+  const hello = await mongoose.connection.db!.admin().command({ hello: 1 });
+  if (!hello.setName && hello.msg !== 'isdbgrid')
+    throw new Error(
+      'MongoDB must be a replica set, because transactions need one. Run "npm run infra:up", or use Atlas.',
+    );
 }
 /** Called on boot. Creating indexes that already exist is a no-op. */
 export async function ensureIndexes(): Promise<void> {

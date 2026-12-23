@@ -53,7 +53,7 @@ await connectDatabase(env.MONGODB_URI, 10);
 if (process.argv.includes('--reset')) {
   await mongoose.connection.dropDatabase();
   if (env.REDIS_URL) {
-    const redis = createRedis(env.REDIS_URL);
+    const redis = createRedis(env.REDIS_URL, createLogger('seed', 'error'), 'cache');
     const keys = await redis.keys('cache:*');
     if (keys.length) await redis.del(...keys);
     redis.disconnect();

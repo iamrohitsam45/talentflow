@@ -70,7 +70,7 @@ export const createJobHandlers = (s: Services): JobHandlers => ({
 
 /** Build real adapters from configuration. */
 export function createDeps(env: Env, logger: Logger, realtime: RealtimePublisher) {
-  const redis = env.REDIS_URL ? createRedis(env.REDIS_URL) : null;
+  const redis = env.REDIS_URL ? createRedis(env.REDIS_URL, logger, 'cache and queue') : null;
   const deps: Deps = {
     env,
     logger,
@@ -81,7 +81,7 @@ export function createDeps(env: Env, logger: Logger, realtime: RealtimePublisher
       env.QUEUE_DRIVER === 'sqs'
         ? new SqsQueue(env.AWS_REGION, env.SQS_QUEUE_URL!)
         : env.QUEUE_DRIVER === 'bullmq'
-          ? new BullQueue(redis!)
+          ? new BullQueue(redis!, logger)
           : new MemoryQueue(),
     cache: redis ? new RedisCache(redis) : new MemoryCache(),
     scanner: createScanner(env),

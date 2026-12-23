@@ -23,7 +23,7 @@ if (env.QUEUE_DRIVER === 'memory')
 await connectDatabase(env.MONGODB_URI, env.MONGODB_MAX_POOL);
 await ensureIndexes();
 
-const emitterRedis = env.REDIS_URL ? createRedis(env.REDIS_URL) : null;
+const emitterRedis = env.REDIS_URL ? createRedis(env.REDIS_URL, logger, 'live updates') : null;
 const { deps, redis } = createDeps(
   env,
   logger,
@@ -31,7 +31,7 @@ const { deps, redis } = createDeps(
 );
 const services = createServices(deps);
 const handlers = createJobHandlers(services);
-const consumerRedis = env.QUEUE_DRIVER === 'bullmq' ? createRedis(env.REDIS_URL!) : null;
+const consumerRedis = env.QUEUE_DRIVER === 'bullmq' ? createRedis(env.REDIS_URL!, logger, 'jobs') : null;
 const consumer = consumerRedis
   ? startBullConsumer({ connection: consumerRedis, handlers, concurrency: env.WORKER_CONCURRENCY, logger })
   : startSqsConsumer({
