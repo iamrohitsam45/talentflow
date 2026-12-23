@@ -95,6 +95,12 @@ describe('resume processing', () => {
     await h.handlers['resume.process']({ resumeId: id });
     expect(await NotificationModel.countDocuments({ userId: c.userId, category: 'resume_analysis_completed' })).toBe(1);
   });
+  it('accepts its own extraction back unchanged when the candidate confirms it', async () => {
+    const id = await h.uploadResume(c, 'Upload Person');
+    const { extracted } = (await c.get(`/resumes/${id}`)).body.data;
+    const { body } = await c.put(`/resumes/${id}/extracted`, { extracted, applyToProfile: true }).expect(200);
+    expect(body.data.status).toBe('confirmed');
+  });
   it('discards invented qualifications', async () => {
     h.ai.scripted.push({
       skills: [

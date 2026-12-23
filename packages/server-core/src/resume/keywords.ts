@@ -47,7 +47,7 @@ export function compareKeywords(resumeText: string, criteria: Criterion[]): Keyw
       match: exact ? 'exact' : 'variant',
       ...(exact ? {} : { matchedAs }),
       evidenceStatus: proof.length ? 'supported' : 'needs_verification',
-      evidence: (proof.length ? proof : mention).map((l) => l.slice(0, 300)),
+      evidence: (proof.length ? proof : mention).map((l) => l.replace(/^[•▪◦\-*–]\s+/, '').slice(0, 300)),
       explanation: proof.length
         ? `${wording} in work, project or certification text.`
         : `${wording}, but only as a listed skill. Ask the candidate for an example.`,
@@ -71,7 +71,7 @@ export function observeFormatting(text: string, pages: number | null): Formattin
   const out: FormattingObservation[] = [];
   const names = new Set(splitSections(text).map((s) => s.name));
   const words = text.split(/\s+/).length;
-  if (words < 80)
+  if (words < 40)
     out.push({
       severity: 'warning',
       message: 'Very little text could be read. The file may be a scan or use images for text.',

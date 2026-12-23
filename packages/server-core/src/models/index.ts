@@ -630,6 +630,8 @@ export async function connectDatabase(uri: string, maxPoolSize: number): Promise
     serverSelectionTimeoutMS: 10_000,
     socketTimeoutMS: 45_000,
     autoIndex: false,
+    // Otherwise a missing optional field is stored as null and fails validation when it is sent back.
+    ignoreUndefined: true,
   });
 }
 /** Called on boot. Creating indexes that already exist is a no-op. */

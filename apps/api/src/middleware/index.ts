@@ -39,12 +39,10 @@ export function createMiddleware(deps: Deps, services: Services, redis: Redis | 
           }
         : {}),
       handler: (req, res) => {
-        res
-          .status(429)
-          .json({
-            success: false,
-            error: { code: 'RATE_LIMITED', message: 'Too many requests. Try again in a minute.', requestId: req.id },
-          });
+        res.status(429).json({
+          success: false,
+          error: { code: 'RATE_LIMITED', message: 'Too many requests. Try again in a minute.', requestId: req.id },
+        });
       },
     });
 
