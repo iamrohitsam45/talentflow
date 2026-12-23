@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/hanken-grotesk';
+@source '../../../packages/ui/src';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f4f5f6;
+  --surface: #ffffff;
+  --sunken: #eceef0;
+  --ink: #221a20;
+  --muted: #62585f;
+  --line: #dcdce0;
+  --line-strong: #8f868c;
+  --brand: #7a2148;
+  --brand-strong: #5c1535;
+  --brand-soft: #f7e8ef;
+  --on-brand: #ffffff;
+  --mark: #f6ee8b;
+  --good: #1a6144;
+  --good-soft: #e0f1e9;
+  --warn: #7a4e00;
+  --warn-soft: #fbefd5;
+  --bad: #a8221b;
+  --bad-soft: #fbe6e4;
+  --on-bad: #ffffff;
+  --rail: #2f1522;
+  --rail-ink: #f5e9ef;
+  --rail-muted: #c9afbc;
+  --rail-active: #55283e;
+  --scrim: rgb(34 26 32 / 0.5);
+  --shadow: 0 12px 32px rgb(47 21 34 / 0.18);
+  --chart-1: #8e2a57;
+  --chart-2: #0e8f80;
+  --chart-3: #b8740a;
+  --chart-4: #4458c8;
+  --chart-5: #cc5a33;
+  color-scheme: light;
+}
+.dark {
+  --paper: #171316;
+  --surface: #231c21;
+  --sunken: #31282e;
+  --ink: #f3ecf0;
+  --muted: #b9adb4;
+  --line: #3d333a;
+  --line-strong: #85787f;
+  --brand: #e992b6;
+  --brand-strong: #f6b8d0;
+  --brand-soft: #4a2337;
+  --on-brand: #2f1522;
+  --mark: #6b6215;
+  --good: #7fd3ae;
+  --good-soft: #1c3a2e;
+  --warn: #eec06a;
+  --warn-soft: #42320f;
+  --bad: #f59a93;
+  --bad-soft: #4b2220;
+  --on-bad: #2b0d0b;
+  --rail: #100c0f;
+  --rail-ink: #f3ecf0;
+  --rail-muted: #b9a3ae;
+  --rail-active: #3a2030;
+  --scrim: rgb(0 0 0 / 0.65);
+  --shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+  --chart-1: #c94a86;
+  --chart-2: #14ae98;
+  --chart-3: #c08a1a;
+  --chart-4: #7485ee;
+  --chart-5: #e07a4e;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-mark: var(--mark);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-on-bad: var(--on-bad);
+  --color-rail: var(--rail);
+  --color-rail-ink: var(--rail-ink);
+  --color-rail-muted: var(--rail-muted);
+  --color-rail-active: var(--rail-active);
+  --color-scrim: var(--scrim);
+  --shadow-overlay: var(--shadow);
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Schibsted Grotesk Variable', 'Hanken Grotesk Variable', sans-serif;
+}
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .rail :focus-visible {
+    outline-color: var(--mark);
+  }
+}
+@layer components {
+  .prose-job {
+    @apply max-w-prose text-[15px] leading-relaxed;
+  }
+  .prose-job :is(p, ul, ol, blockquote) {
+    @apply mb-3;
+  }
+  .prose-job :is(h2, h3) {
+    @apply mt-5 mb-2 text-base font-bold;
+  }
+  .prose-job ul {
+    @apply list-disc pl-5;
+  }
+  .prose-job ol {
+    @apply list-decimal pl-5;
+  }
+  .prose-job a {
+    @apply text-brand underline;
+  }
+  .prose-job blockquote {
+    @apply border-l-2 border-line-strong pl-3 text-muted;
+  }
+  .dialog-overlay {
+    animation: fade 120ms ease-out;
+  }
+  .dialog-content {
+    animation: rise 160ms ease-out;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
