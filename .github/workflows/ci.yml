@@ -92,7 +92,7 @@ jobs:
     defaults: { run: { working-directory: 'infrastructure/${{ matrix.stack }}' } }
     steps:
       - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
       - run: terraform fmt -check
       - run: terraform init -backend=false
       - run: terraform validate
