@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+package-lock.json
+docs/API.md
+.storage
+playwright-report
+test-results
+.terraform
