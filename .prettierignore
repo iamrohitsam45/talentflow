@@ -7,3 +7,4 @@ docs/API.md
 playwright-report
 test-results
 .terraform
+docs/openapi.json

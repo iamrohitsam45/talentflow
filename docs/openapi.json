@@ -75,7 +75,9 @@
   "paths": {
     "/users/me": {
       "get": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Session: person, organizations, active role and permissions",
         "description": "Access: user.",
         "operationId": "get_users_me",
@@ -131,7 +133,9 @@
     },
     "/users/me/notification-preferences": {
       "get": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Read notification preferences",
         "description": "Access: user.",
         "operationId": "get_users_me_notification_preferences",
@@ -185,7 +189,9 @@
         }
       },
       "put": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Replace notification preferences",
         "description": "Access: user.",
         "operationId": "put_users_me_notification_preferences",
@@ -212,7 +218,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "application_status_changed": {
                     "type": "object",
@@ -224,7 +233,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "resume_analysis_completed": {
                     "type": "object",
@@ -236,7 +248,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "interview_scheduled": {
                     "type": "object",
@@ -248,7 +263,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "interview_rescheduled": {
                     "type": "object",
@@ -260,7 +278,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "interview_cancelled": {
                     "type": "object",
@@ -272,7 +293,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "interview_reminder": {
                     "type": "object",
@@ -284,7 +308,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "organization_invitation": {
                     "type": "object",
@@ -296,7 +323,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "recruiter_assignment": {
                     "type": "object",
@@ -308,7 +338,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   },
                   "candidate_message": {
                     "type": "object",
@@ -320,7 +353,10 @@
                         "type": "boolean"
                       }
                     },
-                    "required": ["inApp", "email"]
+                    "required": [
+                      "inApp",
+                      "email"
+                    ]
                   }
                 },
                 "required": [
@@ -437,7 +473,9 @@
     },
     "/users/me/export": {
       "get": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Download all personal data as JSON",
         "description": "Access: user. Limit: 5 per minute.",
         "operationId": "get_users_me_export",
@@ -494,7 +532,9 @@
     },
     "/users/me/deletion": {
       "post": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Request account deletion after the grace period",
         "description": "Access: user. Limit: 5 per minute.",
         "operationId": "post_users_me_deletion",
@@ -548,7 +588,9 @@
         }
       },
       "delete": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Cancel a pending deletion",
         "description": "Access: user.",
         "operationId": "delete_users_me_deletion",
@@ -597,7 +639,9 @@
     },
     "/users/me/invitations": {
       "get": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Invitations addressed to me",
         "description": "Access: user.",
         "operationId": "get_users_me_invitations",
@@ -653,7 +697,9 @@
     },
     "/users/me/invitations/{id}/accept": {
       "post": {
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "summary": "Accept an invitation (development mode; Clerk uses the email link)",
         "description": "Access: user.",
         "operationId": "post_users_me_invitations_id_accept",
@@ -729,7 +775,9 @@
     },
     "/organizations": {
       "post": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Create an organization and become its admin",
         "description": "Access: user. Limit: 5 per minute.",
         "operationId": "post_organizations",
@@ -752,7 +800,9 @@
                     "maxLength": 100
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "example": {
                 "name": "Example name"
@@ -816,7 +866,9 @@
     },
     "/organizations/current": {
       "get": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Read the active organization",
         "description": "Access: org.",
         "operationId": "get_organizations_current",
@@ -880,7 +932,9 @@
         }
       },
       "put": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Update organization settings",
         "description": "Access: org. Needs permission: `org.settings`.",
         "operationId": "put_organizations_current",
@@ -943,10 +997,17 @@
                         "type": "string"
                       }
                     },
-                    "required": ["retentionDays", "aiAnalysisEnabled", "defaultTimeZone"]
+                    "required": [
+                      "retentionDays",
+                      "aiAnalysisEnabled",
+                      "defaultTimeZone"
+                    ]
                   }
                 },
-                "required": ["name", "settings"]
+                "required": [
+                  "name",
+                  "settings"
+                ]
               },
               "example": {
                 "name": "Example name",
@@ -1017,7 +1078,9 @@
     },
     "/organizations/current/permissions": {
       "put": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Configure what recruiters and hiring managers can do",
         "description": "Access: org. Needs permission: `org.settings`.",
         "operationId": "put_organizations_current_permissions",
@@ -1099,11 +1162,18 @@
                     }
                   }
                 },
-                "required": ["recruiter", "hiring_manager"]
+                "required": [
+                  "recruiter",
+                  "hiring_manager"
+                ]
               },
               "example": {
-                "recruiter": ["jobs.read"],
-                "hiring_manager": ["jobs.read"]
+                "recruiter": [
+                  "jobs.read"
+                ],
+                "hiring_manager": [
+                  "jobs.read"
+                ]
               }
             }
           }
@@ -1164,7 +1234,9 @@
     },
     "/organizations/current/members": {
       "get": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "List members",
         "description": "Access: org.",
         "operationId": "get_organizations_current_members",
@@ -1230,7 +1302,9 @@
     },
     "/organizations/current/members/{id}": {
       "patch": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Change a member’s role",
         "description": "Access: org. Needs permission: `org.members`.",
         "operationId": "patch_organizations_current_members_id",
@@ -1268,10 +1342,16 @@
                 "properties": {
                   "role": {
                     "type": "string",
-                    "enum": ["org_admin", "recruiter", "hiring_manager"]
+                    "enum": [
+                      "org_admin",
+                      "recruiter",
+                      "hiring_manager"
+                    ]
                   }
                 },
-                "required": ["role"]
+                "required": [
+                  "role"
+                ]
               },
               "example": {
                 "role": "org_admin"
@@ -1336,7 +1416,9 @@
         }
       },
       "delete": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Remove a member",
         "description": "Access: org. Needs permission: `org.members`.",
         "operationId": "delete_organizations_current_members_id",
@@ -1414,7 +1496,9 @@
     },
     "/organizations/current/invitations": {
       "get": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "List invitations",
         "description": "Access: org. Needs permission: `org.members`.",
         "operationId": "get_organizations_current_invitations",
@@ -1478,7 +1562,9 @@
         }
       },
       "post": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Invite someone",
         "description": "Access: org. Needs permission: `org.members`. Limit: 20 per minute.",
         "operationId": "post_organizations_current_invitations",
@@ -1512,10 +1598,17 @@
                   },
                   "role": {
                     "type": "string",
-                    "enum": ["org_admin", "recruiter", "hiring_manager"]
+                    "enum": [
+                      "org_admin",
+                      "recruiter",
+                      "hiring_manager"
+                    ]
                   }
                 },
-                "required": ["email", "role"]
+                "required": [
+                  "email",
+                  "role"
+                ]
               },
               "example": {
                 "email": "person@example.com",
@@ -1580,7 +1673,9 @@
     },
     "/organizations/current/invitations/{id}": {
       "delete": {
-        "tags": ["organizations"],
+        "tags": [
+          "organizations"
+        ],
         "summary": "Revoke an invitation",
         "description": "Access: org. Needs permission: `org.members`.",
         "operationId": "delete_organizations_current_invitations_id",
@@ -1658,7 +1753,9 @@
     },
     "/candidates/me": {
       "get": {
-        "tags": ["candidates"],
+        "tags": [
+          "candidates"
+        ],
         "summary": "My candidate profile",
         "description": "Access: user.",
         "operationId": "get_candidates_me",
@@ -1712,7 +1809,9 @@
         }
       },
       "put": {
-        "tags": ["candidates"],
+        "tags": [
+          "candidates"
+        ],
         "summary": "Update my candidate profile",
         "description": "Access: user.",
         "operationId": "put_candidates_me",
@@ -1793,7 +1892,10 @@
                           "maxLength": 3000
                         }
                       },
-                      "required": ["title", "company"]
+                      "required": [
+                        "title",
+                        "company"
+                      ]
                     }
                   },
                   "education": {
@@ -1820,7 +1922,9 @@
                           "maxLength": 10
                         }
                       },
-                      "required": ["institution"]
+                      "required": [
+                        "institution"
+                      ]
                     }
                   },
                   "certifications": {
@@ -1839,7 +1943,9 @@
                           "maxLength": 120
                         }
                       },
-                      "required": ["name"]
+                      "required": [
+                        "name"
+                      ]
                     }
                   },
                   "projects": {
@@ -1870,7 +1976,9 @@
                           ]
                         }
                       },
-                      "required": ["name"]
+                      "required": [
+                        "name"
+                      ]
                     }
                   },
                   "portfolioUrl": {
@@ -1911,7 +2019,13 @@
                   },
                   "availability": {
                     "type": "string",
-                    "enum": ["immediate", "two_weeks", "one_month", "two_months_plus", "not_looking"]
+                    "enum": [
+                      "immediate",
+                      "two_weeks",
+                      "one_month",
+                      "two_months_plus",
+                      "not_looking"
+                    ]
                   },
                   "preferences": {
                     "type": "object",
@@ -1938,18 +2052,33 @@
                         "type": "array",
                         "items": {
                           "type": "string",
-                          "enum": ["full_time", "part_time", "contract", "internship", "temporary"]
+                          "enum": [
+                            "full_time",
+                            "part_time",
+                            "contract",
+                            "internship",
+                            "temporary"
+                          ]
                         }
                       },
                       "workModels": {
                         "type": "array",
                         "items": {
                           "type": "string",
-                          "enum": ["onsite", "hybrid", "remote"]
+                          "enum": [
+                            "onsite",
+                            "hybrid",
+                            "remote"
+                          ]
                         }
                       }
                     },
-                    "required": ["titles", "locations", "employmentTypes", "workModels"]
+                    "required": [
+                      "titles",
+                      "locations",
+                      "employmentTypes",
+                      "workModels"
+                    ]
                   }
                 },
                 "required": [
@@ -1970,7 +2099,9 @@
                 "location": "Example location",
                 "headline": "Example headline",
                 "summary": "Example summary",
-                "skills": ["React"],
+                "skills": [
+                  "React"
+                ],
                 "yearsExperience": 1,
                 "experience": [
                   {
@@ -2007,10 +2138,18 @@
                 "linkedinUrl": "https://example.com",
                 "availability": "immediate",
                 "preferences": {
-                  "titles": ["Example title"],
-                  "locations": ["Example location"],
-                  "employmentTypes": ["full_time"],
-                  "workModels": ["onsite"]
+                  "titles": [
+                    "Example title"
+                  ],
+                  "locations": [
+                    "Example location"
+                  ],
+                  "employmentTypes": [
+                    "full_time"
+                  ],
+                  "workModels": [
+                    "onsite"
+                  ]
                 }
               }
             }
@@ -2072,7 +2211,9 @@
     },
     "/candidates": {
       "get": {
-        "tags": ["candidates"],
+        "tags": [
+          "candidates"
+        ],
         "summary": "Search people who applied to this organization",
         "description": "Access: org. Needs permission: `candidates.search`. Limit: 120 per minute.",
         "operationId": "get_candidates",
@@ -2166,7 +2307,13 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["immediate", "two_weeks", "one_month", "two_months_plus", "not_looking"]
+                "enum": [
+                  "immediate",
+                  "two_weeks",
+                  "one_month",
+                  "two_months_plus",
+                  "not_looking"
+                ]
               }
             }
           },
@@ -2208,7 +2355,12 @@
             "schema": {
               "default": "newest",
               "type": "string",
-              "enum": ["newest", "oldest", "name", "experience"]
+              "enum": [
+                "newest",
+                "oldest",
+                "name",
+                "experience"
+              ]
             }
           },
           {
@@ -2277,7 +2429,9 @@
     },
     "/candidates/saved-searches": {
       "get": {
-        "tags": ["candidates"],
+        "tags": [
+          "candidates"
+        ],
         "summary": "My saved searches",
         "description": "Access: org. Needs permission: `candidates.search`.",
         "operationId": "get_candidates_saved_searches",
@@ -2341,7 +2495,9 @@
         }
       },
       "post": {
-        "tags": ["candidates"],
+        "tags": [
+          "candidates"
+        ],
         "summary": "Save a search",
         "description": "Access: org. Needs permission: `candidates.search`.",
         "operationId": "post_candidates_saved_searches",
@@ -2426,7 +2582,13 @@
                         "type": "array",
                         "items": {
                           "type": "string",
-                          "enum": ["immediate", "two_weeks", "one_month", "two_months_plus", "not_looking"]
+                          "enum": [
+                            "immediate",
+                            "two_weeks",
+                            "one_month",
+                            "two_months_plus",
+                            "not_looking"
+                          ]
                         }
                       },
                       "recruiterId": {
@@ -2436,18 +2598,27 @@
                     }
                   }
                 },
-                "required": ["name", "filters"]
+                "required": [
+                  "name",
+                  "filters"
+                ]
               },
               "example": {
                 "name": "Example name",
                 "filters": {
                   "q": "Example q",
                   "jobId": "665f1f77bcf86cd799439011",
-                  "stages": ["applied"],
-                  "skills": ["React"],
+                  "stages": [
+                    "applied"
+                  ],
+                  "skills": [
+                    "React"
+                  ],
                   "minYears": 1,
                   "maxYears": 1,
-                  "availability": ["immediate"],
+                  "availability": [
+                    "immediate"
+                  ],
                   "recruiterId": "665f1f77bcf86cd799439011"
                 }
               }
@@ -2510,7 +2681,9 @@
     },
     "/candidates/saved-searches/{id}": {
       "delete": {
-        "tags": ["candidates"],
+        "tags": [
+          "candidates"
+        ],
         "summary": "Delete a saved search",
         "description": "Access: org. Needs permission: `candidates.search`.",
         "operationId": "delete_candidates_saved_searches_id",
@@ -2588,7 +2761,9 @@
     },
     "/jobs": {
       "get": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Search open jobs",
         "description": "Access: optional. Limit: 120 per minute.",
         "operationId": "get_jobs",
@@ -2653,7 +2828,13 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["full_time", "part_time", "contract", "internship", "temporary"]
+                "enum": [
+                  "full_time",
+                  "part_time",
+                  "contract",
+                  "internship",
+                  "temporary"
+                ]
               }
             }
           },
@@ -2666,7 +2847,11 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["onsite", "hybrid", "remote"]
+                "enum": [
+                  "onsite",
+                  "hybrid",
+                  "remote"
+                ]
               }
             }
           },
@@ -2690,7 +2875,10 @@
             "schema": {
               "default": "newest",
               "type": "string",
-              "enum": ["newest", "deadline"]
+              "enum": [
+                "newest",
+                "deadline"
+              ]
             }
           }
         ],
@@ -2730,7 +2918,9 @@
     },
     "/jobs/saved": {
       "get": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "My saved jobs",
         "description": "Access: user.",
         "operationId": "get_jobs_saved",
@@ -2786,7 +2976,9 @@
     },
     "/jobs/manage": {
       "get": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "List this organization’s jobs",
         "description": "Access: org. Needs permission: `jobs.read`.",
         "operationId": "get_jobs_manage",
@@ -2833,7 +3025,12 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": ["draft", "published", "closed", "archived"]
+              "enum": [
+                "draft",
+                "published",
+                "closed",
+                "archived"
+              ]
             }
           },
           {
@@ -2900,7 +3097,9 @@
         }
       },
       "post": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Create a draft job",
         "description": "Access: org. Needs permission: `jobs.write`.",
         "operationId": "post_jobs_manage",
@@ -3005,11 +3204,21 @@
                   },
                   "employmentType": {
                     "type": "string",
-                    "enum": ["full_time", "part_time", "contract", "internship", "temporary"]
+                    "enum": [
+                      "full_time",
+                      "part_time",
+                      "contract",
+                      "internship",
+                      "temporary"
+                    ]
                   },
                   "workModel": {
                     "type": "string",
-                    "enum": ["onsite", "hybrid", "remote"]
+                    "enum": [
+                      "onsite",
+                      "hybrid",
+                      "remote"
+                    ]
                   },
                   "compensation": {
                     "anyOf": [
@@ -3031,10 +3240,17 @@
                           },
                           "period": {
                             "type": "string",
-                            "enum": ["year", "month", "hour"]
+                            "enum": [
+                              "year",
+                              "month",
+                              "hour"
+                            ]
                           }
                         },
-                        "required": ["currency", "period"]
+                        "required": [
+                          "currency",
+                          "period"
+                        ]
                       },
                       {
                         "type": "null"
@@ -3089,9 +3305,15 @@
                 "title": "Example title",
                 "department": "Example department",
                 "descriptionHtml": "Example descriptionHtml",
-                "responsibilities": ["Example responsibilitie"],
-                "requiredSkills": ["React"],
-                "preferredSkills": ["React"],
+                "responsibilities": [
+                  "Example responsibilitie"
+                ],
+                "requiredSkills": [
+                  "React"
+                ],
+                "preferredSkills": [
+                  "React"
+                ],
                 "minExperience": 1,
                 "maxExperience": 1,
                 "education": "Example education",
@@ -3105,7 +3327,9 @@
                   "period": "year"
                 },
                 "deadline": "2027-01-15T10:00:00Z",
-                "recruiterIds": ["665f1f77bcf86cd799439011"],
+                "recruiterIds": [
+                  "665f1f77bcf86cd799439011"
+                ],
                 "hiringManagerIds": []
               }
             }
@@ -3167,7 +3391,9 @@
     },
     "/jobs/manage/{id}": {
       "get": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Read a job, including drafts",
         "description": "Access: org. Needs permission: `jobs.read`.",
         "operationId": "get_jobs_manage_id",
@@ -3250,7 +3476,9 @@
         }
       },
       "put": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Update a job. Fails if `version` is out of date",
         "description": "Access: org. Needs permission: `jobs.write`.",
         "operationId": "put_jobs_manage_id",
@@ -3356,11 +3584,21 @@
                   },
                   "employmentType": {
                     "type": "string",
-                    "enum": ["full_time", "part_time", "contract", "internship", "temporary"]
+                    "enum": [
+                      "full_time",
+                      "part_time",
+                      "contract",
+                      "internship",
+                      "temporary"
+                    ]
                   },
                   "workModel": {
                     "type": "string",
-                    "enum": ["onsite", "hybrid", "remote"]
+                    "enum": [
+                      "onsite",
+                      "hybrid",
+                      "remote"
+                    ]
                   },
                   "compensation": {
                     "anyOf": [
@@ -3382,10 +3620,17 @@
                           },
                           "period": {
                             "type": "string",
-                            "enum": ["year", "month", "hour"]
+                            "enum": [
+                              "year",
+                              "month",
+                              "hour"
+                            ]
                           }
                         },
-                        "required": ["currency", "period"]
+                        "required": [
+                          "currency",
+                          "period"
+                        ]
                       },
                       {
                         "type": "null"
@@ -3446,9 +3691,15 @@
                 "title": "Example title",
                 "department": "Example department",
                 "descriptionHtml": "Example descriptionHtml",
-                "responsibilities": ["Example responsibilitie"],
-                "requiredSkills": ["React"],
-                "preferredSkills": ["React"],
+                "responsibilities": [
+                  "Example responsibilitie"
+                ],
+                "requiredSkills": [
+                  "React"
+                ],
+                "preferredSkills": [
+                  "React"
+                ],
                 "minExperience": 1,
                 "maxExperience": 1,
                 "education": "Example education",
@@ -3462,7 +3713,9 @@
                   "period": "year"
                 },
                 "deadline": "2027-01-15T10:00:00Z",
-                "recruiterIds": ["665f1f77bcf86cd799439011"],
+                "recruiterIds": [
+                  "665f1f77bcf86cd799439011"
+                ],
                 "hiringManagerIds": [],
                 "version": 1
               }
@@ -3535,7 +3788,9 @@
     },
     "/jobs/manage/{id}/duplicate": {
       "post": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Copy a job to a new draft",
         "description": "Access: org. Needs permission: `jobs.write`.",
         "operationId": "post_jobs_manage_id_duplicate",
@@ -3620,7 +3875,9 @@
     },
     "/jobs/manage/{id}/status": {
       "post": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Publish, close or archive a job",
         "description": "Access: org. Needs permission: `jobs.publish`.",
         "operationId": "post_jobs_manage_id_status",
@@ -3658,10 +3915,16 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": ["published", "closed", "archived"]
+                    "enum": [
+                      "published",
+                      "closed",
+                      "archived"
+                    ]
                   }
                 },
-                "required": ["status"]
+                "required": [
+                  "status"
+                ]
               },
               "example": {
                 "status": "published"
@@ -3735,7 +3998,9 @@
     },
     "/jobs/manage/{id}/criteria": {
       "get": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Read comparison criteria",
         "description": "Access: org. Needs permission: `jobs.read`.",
         "operationId": "get_jobs_manage_id_criteria",
@@ -3818,7 +4083,9 @@
         }
       },
       "put": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Replace comparison criteria",
         "description": "Access: org. Needs permission: `jobs.write`.",
         "operationId": "put_jobs_manage_id_criteria",
@@ -3867,7 +4134,10 @@
                         },
                         "requirement": {
                           "type": "string",
-                          "enum": ["required", "preferred"]
+                          "enum": [
+                            "required",
+                            "preferred"
+                          ]
                         },
                         "aliases": {
                           "default": [],
@@ -3880,11 +4150,16 @@
                           }
                         }
                       },
-                      "required": ["skill", "requirement"]
+                      "required": [
+                        "skill",
+                        "requirement"
+                      ]
                     }
                   }
                 },
-                "required": ["criteria"]
+                "required": [
+                  "criteria"
+                ]
               },
               "example": {
                 "criteria": [
@@ -3964,7 +4239,9 @@
     },
     "/jobs/manage/{id}/criteria/suggestions": {
       "post": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Ask AI to propose skills from the description",
         "description": "Access: org. Needs permission: `jobs.write`. Limit: 10 per minute.",
         "operationId": "post_jobs_manage_id_criteria_suggestions",
@@ -4049,7 +4326,9 @@
     },
     "/jobs/{id}": {
       "get": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Read a published job",
         "description": "Access: optional.",
         "operationId": "get_jobs_id",
@@ -4101,7 +4380,9 @@
     },
     "/jobs/{id}/saved": {
       "put": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Save a job",
         "description": "Access: user.",
         "operationId": "put_jobs_id_saved",
@@ -4175,7 +4456,9 @@
         }
       },
       "delete": {
-        "tags": ["jobs"],
+        "tags": [
+          "jobs"
+        ],
         "summary": "Remove a saved job",
         "description": "Access: user.",
         "operationId": "delete_jobs_id_saved",
@@ -4251,7 +4534,9 @@
     },
     "/applications": {
       "post": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Apply for a job",
         "description": "Access: user. Limit: 20 per minute.",
         "operationId": "post_applications",
@@ -4303,7 +4588,11 @@
                     "const": true
                   }
                 },
-                "required": ["jobId", "resumeId", "aiNoticeAcknowledged"]
+                "required": [
+                  "jobId",
+                  "resumeId",
+                  "aiNoticeAcknowledged"
+                ]
               },
               "example": {
                 "jobId": "665f1f77bcf86cd799439011",
@@ -4369,7 +4658,9 @@
         }
       },
       "get": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "List applications I may read",
         "description": "Access: org. Needs permission: `applications.read_all` or `applications.read_assigned`. Limit: 240 per minute.",
         "operationId": "get_applications",
@@ -4463,7 +4754,13 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["immediate", "two_weeks", "one_month", "two_months_plus", "not_looking"]
+                "enum": [
+                  "immediate",
+                  "two_weeks",
+                  "one_month",
+                  "two_months_plus",
+                  "not_looking"
+                ]
               }
             }
           },
@@ -4505,7 +4802,12 @@
             "schema": {
               "default": "newest",
               "type": "string",
-              "enum": ["newest", "oldest", "name", "experience"]
+              "enum": [
+                "newest",
+                "oldest",
+                "name",
+                "experience"
+              ]
             }
           },
           {
@@ -4574,7 +4876,9 @@
     },
     "/applications/mine": {
       "get": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "My applications",
         "description": "Access: user.",
         "operationId": "get_applications_mine",
@@ -4630,7 +4934,9 @@
     },
     "/applications/mine/{id}": {
       "get": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "One of my applications",
         "description": "Access: user.",
         "operationId": "get_applications_mine_id",
@@ -4706,7 +5012,9 @@
     },
     "/applications/mine/{id}/withdraw": {
       "post": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Withdraw my application",
         "description": "Access: user.",
         "operationId": "post_applications_mine_id_withdraw",
@@ -4811,7 +5119,9 @@
     },
     "/applications/bulk-move": {
       "post": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Move several applications. Hiring decisions are refused",
         "description": "Access: org. Needs permission: `applications.bulk`. Limit: 20 per minute.",
         "operationId": "post_applications_bulk_move",
@@ -4855,7 +5165,10 @@
                           "maximum": 9007199254740991
                         }
                       },
-                      "required": ["id", "expectedVersion"]
+                      "required": [
+                        "id",
+                        "expectedVersion"
+                      ]
                     }
                   },
                   "stage": {
@@ -4874,7 +5187,10 @@
                     ]
                   }
                 },
-                "required": ["items", "stage"]
+                "required": [
+                  "items",
+                  "stage"
+                ]
               },
               "example": {
                 "items": [
@@ -4944,7 +5260,9 @@
     },
     "/applications/{id}": {
       "get": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Read an application",
         "description": "Access: org. Needs permission: `applications.read_all` or `applications.read_assigned`.",
         "operationId": "get_applications_id",
@@ -5029,7 +5347,9 @@
     },
     "/applications/{id}/related": {
       "get": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Other applications by this person here",
         "description": "Access: org. Needs permission: `applications.read_all` or `applications.read_assigned`.",
         "operationId": "get_applications_id_related",
@@ -5114,7 +5434,9 @@
     },
     "/applications/{id}/stage": {
       "post": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Move to another stage. `expectedVersion` prevents silent overwrites",
         "description": "Access: org. Needs permission: `applications.move` or `applications.decide`.",
         "operationId": "post_applications_id_stage",
@@ -5179,7 +5501,10 @@
                     "type": "boolean"
                   }
                 },
-                "required": ["stage", "expectedVersion"]
+                "required": [
+                  "stage",
+                  "expectedVersion"
+                ]
               },
               "example": {
                 "stage": "applied",
@@ -5256,7 +5581,9 @@
     },
     "/applications/{id}/recruiter": {
       "put": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Assign a recruiter",
         "description": "Access: org. Needs permission: `applications.assign`.",
         "operationId": "put_applications_id_recruiter",
@@ -5304,7 +5631,9 @@
                     ]
                   }
                 },
-                "required": ["recruiterId"]
+                "required": [
+                  "recruiterId"
+                ]
               },
               "example": {
                 "recruiterId": "665f1f77bcf86cd799439011"
@@ -5378,7 +5707,9 @@
     },
     "/applications/{id}/notes": {
       "post": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Add an internal note",
         "description": "Access: org. Needs permission: `notes.write`.",
         "operationId": "post_applications_id_notes",
@@ -5420,7 +5751,9 @@
                     "maxLength": 5000
                   }
                 },
-                "required": ["body"]
+                "required": [
+                  "body"
+                ]
               },
               "example": {
                 "body": "Example body"
@@ -5487,7 +5820,9 @@
     },
     "/applications/{id}/messages": {
       "post": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Message the candidate",
         "description": "Access: org. Needs permission: `communications.send`. Limit: 30 per minute.",
         "operationId": "post_applications_id_messages",
@@ -5534,7 +5869,10 @@
                     "maxLength": 5000
                   }
                 },
-                "required": ["subject", "body"]
+                "required": [
+                  "subject",
+                  "body"
+                ]
               },
               "example": {
                 "subject": "Example subject",
@@ -5602,7 +5940,9 @@
     },
     "/applications/{id}/recommendation": {
       "put": {
-        "tags": ["applications"],
+        "tags": [
+          "applications"
+        ],
         "summary": "Record a hiring recommendation",
         "description": "Access: org. Needs permission: `applications.decide`.",
         "operationId": "put_applications_id_recommendation",
@@ -5640,7 +5980,12 @@
                 "properties": {
                   "value": {
                     "type": "string",
-                    "enum": ["strong_yes", "yes", "no", "strong_no"]
+                    "enum": [
+                      "strong_yes",
+                      "yes",
+                      "no",
+                      "strong_no"
+                    ]
                   },
                   "rationale": {
                     "type": "string",
@@ -5648,7 +5993,10 @@
                     "maxLength": 2000
                   }
                 },
-                "required": ["value", "rationale"]
+                "required": [
+                  "value",
+                  "rationale"
+                ]
               },
               "example": {
                 "value": "strong_yes",
@@ -5723,7 +6071,9 @@
     },
     "/resumes": {
       "get": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "My resumes",
         "description": "Access: user.",
         "operationId": "get_resumes",
@@ -5777,7 +6127,9 @@
         }
       },
       "post": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "Create a resume from an uploaded file, optionally replacing another",
         "description": "Access: user. Limit: 20 per minute.",
         "operationId": "post_resumes",
@@ -5807,7 +6159,9 @@
                     "pattern": "^[a-f\\d]{24}$"
                   }
                 },
-                "required": ["fileId"]
+                "required": [
+                  "fileId"
+                ]
               },
               "example": {
                 "fileId": "665f1f77bcf86cd799439011",
@@ -5873,7 +6227,9 @@
     },
     "/resumes/{id}": {
       "get": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "Read a resume and its extracted details",
         "description": "Access: user.",
         "operationId": "get_resumes_id",
@@ -5947,7 +6303,9 @@
         }
       },
       "delete": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "Delete a resume and its file",
         "description": "Access: user.",
         "operationId": "delete_resumes_id",
@@ -6016,7 +6374,9 @@
     },
     "/resumes/{id}/extracted": {
       "put": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "Correct extracted details",
         "description": "Access: user.",
         "operationId": "put_resumes_id_extracted",
@@ -6063,7 +6423,9 @@
                               "maxLength": 600
                             }
                           },
-                          "required": ["value"]
+                          "required": [
+                            "value"
+                          ]
                         }
                       },
                       "employment": {
@@ -6100,7 +6462,10 @@
                               "maxLength": 600
                             }
                           },
-                          "required": ["title", "company"]
+                          "required": [
+                            "title",
+                            "company"
+                          ]
                         }
                       },
                       "education": {
@@ -6132,7 +6497,9 @@
                               "maxLength": 600
                             }
                           },
-                          "required": ["institution"]
+                          "required": [
+                            "institution"
+                          ]
                         }
                       },
                       "certifications": {
@@ -6156,7 +6523,9 @@
                               "maxLength": 600
                             }
                           },
-                          "required": ["name"]
+                          "required": [
+                            "name"
+                          ]
                         }
                       },
                       "projects": {
@@ -6192,7 +6561,9 @@
                               "maxLength": 600
                             }
                           },
-                          "required": ["name"]
+                          "required": [
+                            "name"
+                          ]
                         }
                       },
                       "accomplishments": {
@@ -6212,7 +6583,9 @@
                               "maxLength": 600
                             }
                           },
-                          "required": ["value"]
+                          "required": [
+                            "value"
+                          ]
                         }
                       },
                       "statedExperienceYears": {
@@ -6231,7 +6604,9 @@
                                 "maxLength": 600
                               }
                             },
-                            "required": ["years"]
+                            "required": [
+                              "years"
+                            ]
                           },
                           {
                             "type": "null"
@@ -6254,7 +6629,9 @@
                     "type": "boolean"
                   }
                 },
-                "required": ["extracted"]
+                "required": [
+                  "extracted"
+                ]
               },
               "example": {
                 "extracted": {
@@ -6380,7 +6757,9 @@
     },
     "/resumes/{id}/primary": {
       "post": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "Make this my main resume",
         "description": "Access: user.",
         "operationId": "post_resumes_id_primary",
@@ -6449,7 +6828,9 @@
     },
     "/resumes/{id}/retry": {
       "post": {
-        "tags": ["resumes"],
+        "tags": [
+          "resumes"
+        ],
         "summary": "Process a failed resume again",
         "description": "Access: user. Limit: 10 per minute.",
         "operationId": "post_resumes_id_retry",
@@ -6525,7 +6906,9 @@
     },
     "/resume-analysis": {
       "get": {
-        "tags": ["resume-analysis"],
+        "tags": [
+          "resume-analysis"
+        ],
         "summary": "My private comparisons",
         "description": "Access: user.",
         "operationId": "get_resume_analysis",
@@ -6579,7 +6962,9 @@
         }
       },
       "post": {
-        "tags": ["resume-analysis"],
+        "tags": [
+          "resume-analysis"
+        ],
         "summary": "Compare my resume with a job",
         "description": "Access: user. Limit: 10 per minute.",
         "operationId": "post_resume_analysis",
@@ -6605,7 +6990,10 @@
                     "pattern": "^[a-f\\d]{24}$"
                   }
                 },
-                "required": ["resumeId", "jobId"]
+                "required": [
+                  "resumeId",
+                  "jobId"
+                ]
               },
               "example": {
                 "resumeId": "665f1f77bcf86cd799439011",
@@ -6670,7 +7058,9 @@
     },
     "/resume-analysis/{id}": {
       "get": {
-        "tags": ["resume-analysis"],
+        "tags": [
+          "resume-analysis"
+        ],
         "summary": "Read one of my comparisons",
         "description": "Access: user.",
         "operationId": "get_resume_analysis_id",
@@ -6746,7 +7136,9 @@
     },
     "/resume-analysis/applications/{id}": {
       "get": {
-        "tags": ["resume-analysis"],
+        "tags": [
+          "resume-analysis"
+        ],
         "summary": "Comparison for an application",
         "description": "Access: org. Needs permission: `applications.read_all` or `applications.read_assigned`.",
         "operationId": "get_resume_analysis_applications_id",
@@ -6831,7 +7223,9 @@
     },
     "/resume-analysis/applications/{id}/rerun": {
       "post": {
-        "tags": ["resume-analysis"],
+        "tags": [
+          "resume-analysis"
+        ],
         "summary": "Run the comparison again, for example after changing criteria",
         "description": "Access: org. Needs permission: `notes.write`. Limit: 20 per minute.",
         "operationId": "post_resume_analysis_applications_id_rerun",
@@ -6916,7 +7310,9 @@
     },
     "/resume-analysis/applications/{id}/override": {
       "put": {
-        "tags": ["resume-analysis"],
+        "tags": [
+          "resume-analysis"
+        ],
         "summary": "Record a reviewer’s own finding for a skill",
         "description": "Access: org. Needs permission: `notes.write`.",
         "operationId": "put_resume_analysis_applications_id_override",
@@ -6959,7 +7355,11 @@
                   },
                   "evidenceStatus": {
                     "type": "string",
-                    "enum": ["supported", "needs_verification", "not_found"]
+                    "enum": [
+                      "supported",
+                      "needs_verification",
+                      "not_found"
+                    ]
                   },
                   "note": {
                     "type": "string",
@@ -6967,7 +7367,11 @@
                     "maxLength": 500
                   }
                 },
-                "required": ["skill", "evidenceStatus", "note"]
+                "required": [
+                  "skill",
+                  "evidenceStatus",
+                  "note"
+                ]
               },
               "example": {
                 "skill": "React",
@@ -7043,7 +7447,9 @@
     },
     "/interviews/mine": {
       "get": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "My interviews as a candidate",
         "description": "Access: user.",
         "operationId": "get_interviews_mine",
@@ -7099,7 +7505,9 @@
     },
     "/interviews/mine/{id}/calendar": {
       "get": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Calendar file for my interview",
         "description": "Access: user.",
         "operationId": "get_interviews_mine_id_calendar",
@@ -7176,7 +7584,9 @@
     },
     "/interviews": {
       "get": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "List interviews I may see",
         "description": "Access: org.",
         "operationId": "get_interviews",
@@ -7279,7 +7689,9 @@
         }
       },
       "post": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Schedule an interview",
         "description": "Access: org. Needs permission: `interviews.schedule`. Limit: 60 per minute.",
         "operationId": "post_interviews",
@@ -7320,7 +7732,13 @@
                   },
                   "type": {
                     "type": "string",
-                    "enum": ["phone_screen", "technical", "managerial", "hr", "panel"]
+                    "enum": [
+                      "phone_screen",
+                      "technical",
+                      "managerial",
+                      "hr",
+                      "panel"
+                    ]
                   },
                   "startsAt": {
                     "type": "string",
@@ -7361,7 +7779,14 @@
                     "maxLength": 2000
                   }
                 },
-                "required": ["applicationId", "type", "startsAt", "durationMinutes", "timeZone", "interviewerIds"]
+                "required": [
+                  "applicationId",
+                  "type",
+                  "startsAt",
+                  "durationMinutes",
+                  "timeZone",
+                  "interviewerIds"
+                ]
               },
               "example": {
                 "applicationId": "665f1f77bcf86cd799439011",
@@ -7370,7 +7795,9 @@
                 "durationMinutes": 45,
                 "timeZone": "Asia/Kolkata",
                 "meetingUrl": "https://example.com",
-                "interviewerIds": ["665f1f77bcf86cd799439011"],
+                "interviewerIds": [
+                  "665f1f77bcf86cd799439011"
+                ],
                 "notes": "Example notes"
               }
             }
@@ -7432,7 +7859,9 @@
     },
     "/interviews/{id}/schedule": {
       "put": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Reschedule",
         "description": "Access: org. Needs permission: `interviews.schedule`.",
         "operationId": "put_interviews_id_schedule",
@@ -7503,7 +7932,12 @@
                     "maximum": 9007199254740991
                   }
                 },
-                "required": ["startsAt", "durationMinutes", "timeZone", "version"]
+                "required": [
+                  "startsAt",
+                  "durationMinutes",
+                  "timeZone",
+                  "version"
+                ]
               },
               "example": {
                 "startsAt": "2027-01-15T10:00:00Z",
@@ -7582,7 +8016,9 @@
     },
     "/interviews/{id}/cancel": {
       "post": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Cancel",
         "description": "Access: org. Needs permission: `interviews.schedule`.",
         "operationId": "post_interviews_id_cancel",
@@ -7624,7 +8060,9 @@
                     "maxLength": 500
                   }
                 },
-                "required": ["reason"]
+                "required": [
+                  "reason"
+                ]
               },
               "example": {
                 "reason": "Example reason"
@@ -7698,7 +8136,9 @@
     },
     "/interviews/{id}/complete": {
       "post": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Mark as completed",
         "description": "Access: org. Needs permission: `interviews.schedule`.",
         "operationId": "post_interviews_id_complete",
@@ -7783,7 +8223,9 @@
     },
     "/interviews/{id}/calendar": {
       "get": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Calendar file",
         "description": "Access: org.",
         "operationId": "get_interviews_id_calendar",
@@ -7869,7 +8311,9 @@
     },
     "/interviews/{id}/feedback": {
       "get": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Feedback. Hidden from interviewers until they submit their own",
         "description": "Access: org.",
         "operationId": "get_interviews_id_feedback",
@@ -7952,7 +8396,9 @@
         }
       },
       "post": {
-        "tags": ["interviews"],
+        "tags": [
+          "interviews"
+        ],
         "summary": "Submit my structured feedback",
         "description": "Access: org. Needs permission: `interviews.feedback`.",
         "operationId": "post_interviews_id_feedback",
@@ -8010,7 +8456,10 @@
                           "maxLength": 500
                         }
                       },
-                      "required": ["criterion", "score"]
+                      "required": [
+                        "criterion",
+                        "score"
+                      ]
                     }
                   },
                   "strengths": {
@@ -8025,10 +8474,20 @@
                   },
                   "recommendation": {
                     "type": "string",
-                    "enum": ["strong_yes", "yes", "no", "strong_no"]
+                    "enum": [
+                      "strong_yes",
+                      "yes",
+                      "no",
+                      "strong_no"
+                    ]
                   }
                 },
-                "required": ["ratings", "strengths", "concerns", "recommendation"]
+                "required": [
+                  "ratings",
+                  "strengths",
+                  "concerns",
+                  "recommendation"
+                ]
               },
               "example": {
                 "ratings": [
@@ -8104,7 +8563,9 @@
     },
     "/notifications": {
       "get": {
-        "tags": ["notifications"],
+        "tags": [
+          "notifications"
+        ],
         "summary": "My notifications",
         "description": "Access: user.",
         "operationId": "get_notifications",
@@ -8142,7 +8603,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": ["true", "false"]
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           }
         ],
@@ -8202,7 +8666,9 @@
     },
     "/notifications/unread-count": {
       "get": {
-        "tags": ["notifications"],
+        "tags": [
+          "notifications"
+        ],
         "summary": "Unread count",
         "description": "Access: user.",
         "operationId": "get_notifications_unread_count",
@@ -8258,7 +8724,9 @@
     },
     "/notifications/read-all": {
       "post": {
-        "tags": ["notifications"],
+        "tags": [
+          "notifications"
+        ],
         "summary": "Mark all as read",
         "description": "Access: user.",
         "operationId": "post_notifications_read_all",
@@ -8314,7 +8782,9 @@
     },
     "/notifications/{id}/read": {
       "post": {
-        "tags": ["notifications"],
+        "tags": [
+          "notifications"
+        ],
         "summary": "Mark one as read",
         "description": "Access: user.",
         "operationId": "post_notifications_id_read",
@@ -8383,7 +8853,9 @@
     },
     "/analytics": {
       "get": {
-        "tags": ["analytics"],
+        "tags": [
+          "analytics"
+        ],
         "summary": "Dashboard metrics for a date range",
         "description": "Access: org. Needs permission: `analytics.read`. Limit: 60 per minute.",
         "operationId": "get_analytics",
@@ -8488,7 +8960,9 @@
     },
     "/analytics/reports/summary.pdf": {
       "get": {
-        "tags": ["analytics"],
+        "tags": [
+          "analytics"
+        ],
         "summary": "Summary report as PDF",
         "description": "Access: org. Needs permission: `reports.export`. Limit: 10 per minute.",
         "operationId": "get_analytics_reports_summary_pdf",
@@ -8594,7 +9068,9 @@
     },
     "/analytics/reports/{type}": {
       "get": {
-        "tags": ["analytics"],
+        "tags": [
+          "analytics"
+        ],
         "summary": "CSV export",
         "description": "Access: org. Needs permission: `reports.export`. Limit: 10 per minute.",
         "operationId": "get_analytics_reports_type",
@@ -8610,7 +9086,12 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": ["applications", "jobs", "interviews", "workload"]
+              "enum": [
+                "applications",
+                "jobs",
+                "interviews",
+                "workload"
+              ]
             }
           },
           {
@@ -8719,7 +9200,9 @@
     },
     "/files": {
       "post": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Upload a small file through the API (up to 5 MB)",
         "description": "Access: user. Limit: 20 per minute.",
         "operationId": "post_files",
@@ -8735,14 +9218,20 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": ["file", "kind"],
+                "required": [
+                  "file",
+                  "kind"
+                ],
                 "properties": {
                   "file": {
                     "type": "string",
                     "format": "binary"
                   },
                   "kind": {
-                    "enum": ["resume", "supporting"]
+                    "enum": [
+                      "resume",
+                      "supporting"
+                    ]
                   }
                 }
               }
@@ -8803,7 +9292,9 @@
         }
       },
       "get": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "My files",
         "description": "Access: user.",
         "operationId": "get_files",
@@ -8819,7 +9310,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": ["resume", "supporting"]
+              "enum": [
+                "resume",
+                "supporting"
+              ]
             }
           }
         ],
@@ -8879,7 +9373,9 @@
     },
     "/files/uploads": {
       "post": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Start a direct-to-storage upload and get a signed URL",
         "description": "Access: user. Limit: 20 per minute.",
         "operationId": "post_files_uploads",
@@ -8898,7 +9394,10 @@
                 "properties": {
                   "kind": {
                     "type": "string",
-                    "enum": ["resume", "supporting"]
+                    "enum": [
+                      "resume",
+                      "supporting"
+                    ]
                   },
                   "filename": {
                     "type": "string",
@@ -8918,7 +9417,12 @@
                     "maximum": 9007199254740991
                   }
                 },
-                "required": ["kind", "filename", "mimeType", "size"]
+                "required": [
+                  "kind",
+                  "filename",
+                  "mimeType",
+                  "size"
+                ]
               },
               "example": {
                 "kind": "resume",
@@ -8985,7 +9489,9 @@
     },
     "/files/uploads/{id}/complete": {
       "post": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Finish a direct upload. The content is verified here",
         "description": "Access: user.",
         "operationId": "post_files_uploads_id_complete",
@@ -9061,7 +9567,9 @@
     },
     "/files/{id}": {
       "get": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "My file’s status",
         "description": "Access: user.",
         "operationId": "get_files_id",
@@ -9135,7 +9643,9 @@
         }
       },
       "delete": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Delete my file",
         "description": "Access: user.",
         "operationId": "delete_files_id",
@@ -9204,7 +9714,9 @@
     },
     "/files/{id}/url": {
       "get": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Short-lived link to my file",
         "description": "Access: user. Limit: 60 per minute.",
         "operationId": "get_files_id_url",
@@ -9230,7 +9742,10 @@
             "schema": {
               "default": "inline",
               "type": "string",
-              "enum": ["inline", "attachment"]
+              "enum": [
+                "inline",
+                "attachment"
+              ]
             }
           }
         ],
@@ -9300,7 +9815,9 @@
     },
     "/files/{id}/staff-url": {
       "get": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Short-lived link to a file in an application I may read",
         "description": "Access: org. Needs permission: `applications.read_all` or `applications.read_assigned`. Limit: 60 per minute.",
         "operationId": "get_files_id_staff_url",
@@ -9326,7 +9843,10 @@
             "schema": {
               "default": "inline",
               "type": "string",
-              "enum": ["inline", "attachment"]
+              "enum": [
+                "inline",
+                "attachment"
+              ]
             }
           },
           {
@@ -9405,7 +9925,9 @@
     },
     "/files/local/{token}": {
       "put": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Development stand-in for a presigned S3 PUT",
         "description": "Access: public.",
         "operationId": "put_files_local_token",
@@ -9448,7 +9970,9 @@
         }
       },
       "get": {
-        "tags": ["files"],
+        "tags": [
+          "files"
+        ],
         "summary": "Development stand-in for a presigned S3 GET",
         "description": "Access: public.",
         "operationId": "get_files_local_token",
@@ -9501,7 +10025,9 @@
     },
     "/audit-logs": {
       "get": {
-        "tags": ["audit-logs"],
+        "tags": [
+          "audit-logs"
+        ],
         "summary": "Organization audit log",
         "description": "Access: org. Needs permission: `org.audit`.",
         "operationId": "get_audit_logs",
@@ -9608,7 +10134,9 @@
     },
     "/webhooks/clerk": {
       "post": {
-        "tags": ["webhooks"],
+        "tags": [
+          "webhooks"
+        ],
         "summary": "Signed events from Clerk. Verified, replay-protected and processed once",
         "description": "Access: public. Limit: 600 per minute.",
         "operationId": "post_webhooks_clerk",
@@ -9640,7 +10168,9 @@
     },
     "/admin/overview": {
       "get": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Platform totals and AI usage",
         "description": "Access: platform.",
         "operationId": "get_admin_overview",
@@ -9696,7 +10226,9 @@
     },
     "/admin/health": {
       "get": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Live service health",
         "description": "Access: platform.",
         "operationId": "get_admin_health",
@@ -9752,7 +10284,9 @@
     },
     "/admin/organizations": {
       "get": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "List organizations",
         "description": "Access: platform.",
         "operationId": "get_admin_organizations",
@@ -9850,7 +10384,9 @@
     },
     "/admin/organizations/{id}": {
       "patch": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Suspend or restore an organization",
         "description": "Access: platform.",
         "operationId": "patch_admin_organizations_id",
@@ -9879,7 +10415,10 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": ["active", "suspended"]
+                    "enum": [
+                      "active",
+                      "suspended"
+                    ]
                   },
                   "reason": {
                     "type": "string",
@@ -9887,7 +10426,10 @@
                     "maxLength": 500
                   }
                 },
-                "required": ["status", "reason"]
+                "required": [
+                  "status",
+                  "reason"
+                ]
               },
               "example": {
                 "status": "active",
@@ -9955,7 +10497,9 @@
     },
     "/admin/users": {
       "get": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "List users",
         "description": "Access: platform.",
         "operationId": "get_admin_users",
@@ -10053,7 +10597,9 @@
     },
     "/admin/users/{id}": {
       "patch": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Suspend or restore a user",
         "description": "Access: platform.",
         "operationId": "patch_admin_users_id",
@@ -10082,7 +10628,10 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": ["active", "suspended"]
+                    "enum": [
+                      "active",
+                      "suspended"
+                    ]
                   },
                   "reason": {
                     "type": "string",
@@ -10090,7 +10639,10 @@
                     "maxLength": 500
                   }
                 },
-                "required": ["status", "reason"]
+                "required": [
+                  "status",
+                  "reason"
+                ]
               },
               "example": {
                 "status": "active",
@@ -10158,7 +10710,9 @@
     },
     "/admin/settings": {
       "get": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Platform settings",
         "description": "Access: platform.",
         "operationId": "get_admin_settings",
@@ -10212,7 +10766,9 @@
         }
       },
       "put": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Update platform settings",
         "description": "Access: platform.",
         "operationId": "put_admin_settings",
@@ -10325,7 +10881,9 @@
     },
     "/admin/audit-logs": {
       "get": {
-        "tags": ["admin"],
+        "tags": [
+          "admin"
+        ],
         "summary": "Platform-level audit events",
         "description": "Access: platform.",
         "operationId": "get_admin_audit_logs",
@@ -10423,7 +10981,9 @@
     },
     "/dev-auth/users": {
       "get": {
-        "tags": ["dev-auth"],
+        "tags": [
+          "dev-auth"
+        ],
         "summary": "Demo accounts",
         "description": "Access: public.",
         "operationId": "get_dev_auth_users",
@@ -10455,7 +11015,9 @@
     },
     "/dev-auth/sign-in": {
       "post": {
-        "tags": ["dev-auth"],
+        "tags": [
+          "dev-auth"
+        ],
         "summary": "Sign in locally",
         "description": "Access: public. Limit: 60 per minute.",
         "operationId": "post_dev_auth_sign_in",
@@ -10474,7 +11036,9 @@
                     "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   }
                 },
-                "required": ["email"]
+                "required": [
+                  "email"
+                ]
               },
               "example": {
                 "email": "person@example.com"
@@ -10518,7 +11082,9 @@
     },
     "/dev-auth/sign-up": {
       "post": {
-        "tags": ["dev-auth"],
+        "tags": [
+          "dev-auth"
+        ],
         "summary": "Create a local account",
         "description": "Access: public. Limit: 30 per minute.",
         "operationId": "post_dev_auth_sign_up",
@@ -10542,7 +11108,10 @@
                     "maxLength": 120
                   }
                 },
-                "required": ["email", "name"]
+                "required": [
+                  "email",
+                  "name"
+                ]
               },
               "example": {
                 "email": "person@example.com",
@@ -10598,7 +11167,10 @@
     "schemas": {
       "Success": {
         "type": "object",
-        "required": ["success", "data"],
+        "required": [
+          "success",
+          "data"
+        ],
         "properties": {
           "success": {
             "const": true
@@ -10625,14 +11197,20 @@
       },
       "Error": {
         "type": "object",
-        "required": ["success", "error"],
+        "required": [
+          "success",
+          "error"
+        ],
         "properties": {
           "success": {
             "const": false
           },
           "error": {
             "type": "object",
-            "required": ["code", "message"],
+            "required": [
+              "code",
+              "message"
+            ],
             "properties": {
               "code": {
                 "type": "string"
