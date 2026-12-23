@@ -1,0 +1,94 @@
+name: Deploy
+# Started by hand. The "production" environment should require a reviewer (Settings > Environments).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to deploy. Enter an earlier commit to roll back.
+        required: true
+        default: main
+permissions:
+  contents: read
+  id-token: write # Lets GitHub request short-lived AWS credentials. No keys are stored.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: production
+      url: ${{ vars.WEB_URL }}
+    env:
+      ECR_API: ${{ vars.ECR_API }}
+      ECR_WORKER: ${{ vars.ECR_WORKER }}
+      ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
+      TASK_FAMILY_PREFIX: ${{ vars.TASK_FAMILY_PREFIX }}
+      WEB_BUCKET: ${{ vars.WEB_BUCKET }}
+      WEB_URL: ${{ vars.WEB_URL }}
+      DISTRIBUTION: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      VITE_AUTH_MODE: clerk
+      VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: echo "TAG=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run secrets:scan && npm run lint && npm run typecheck && npm run test:unit
+      - run: npm run build -w @talentflow/web
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push images
+        run: |
+          push() { # name repository
+            # Tags are immutable, so a rollback reuses the image that was already tested.
+            if aws ecr describe-images --repository-name "${2#*/}" --image-ids "imageTag=$TAG" >/dev/null 2>&1; then echo "$1 image exists"; return; fi
+            docker build -f docker/node.Dockerfile --build-arg "APP=$1" -t "$2:$TAG" .
+            docker push "$2:$TAG"
+          }
+          push api "$ECR_API"
+          push worker "$ECR_WORKER"
+
+      - name: Release API and worker
+        run: |
+          release() { # name repository
+            aws ecs describe-task-definition --task-definition "$TASK_FAMILY_PREFIX-$1" --query taskDefinition > task.json
+            jq --arg image "$2:$TAG" --arg name "$1" '
+              .containerDefinitions |= map(if .name == $name then .image = $image else . end)
+              | del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities, .registeredAt, .registeredBy)' task.json > next.json
+            arn=$(aws ecs register-task-definition --cli-input-json file://next.json --query taskDefinition.taskDefinitionArn --output text)
+            aws ecs update-service --cluster "$ECS_CLUSTER" --service "$1" --task-definition "$arn" --query service.serviceName --output text
+            echo "$1=$arn" >> released
+          }
+          release api "$ECR_API"
+          release worker "$ECR_WORKER"
+          aws ecs wait services-stable --cluster "$ECS_CLUSTER" --services api worker
+          # A failed release is rolled back by ECS and also ends up "stable", so check what is running.
+          while IFS='=' read -r name arn; do
+            running=$(aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$name" --query 'services[0].taskDefinition' --output text)
+            [ "$running" = "$arn" ] || { echo "::error::$name was rolled back to $running"; exit 1; }
+          done < released
+
+      - name: Publish the web app
+        run: |
+          # Old hashed files stay for a while, so tabs that are already open keep working.
+          aws s3 sync apps/web/dist/assets "s3://$WEB_BUCKET/assets" --exclude '*.map' --cache-control 'public,max-age=31536000,immutable'
+          aws s3 sync apps/web/dist "s3://$WEB_BUCKET" --exclude 'assets/*' --exclude '*.map' --cache-control 'no-cache'
+          id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths '/index.html' '/theme.js' '/favicon.svg' '/' --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$id"
+
+      - name: Check the live site
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "$WEB_URL/health/ready"
+          curl --fail --silent --show-error "$WEB_URL/" | grep -q '<div id="root">'
+          curl --fail --silent --show-error "$WEB_URL/api/v1/jobs?pageSize=1" | jq -e '.success == true'

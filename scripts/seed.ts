@@ -530,7 +530,8 @@ async function applyInPast(
   const submittedAt = new Date(at);
   let firstReviewedAt: Date | null = null;
   let stage: Stage = 'applied';
-  const path: Stage[] = flow.slice(1, reach + 1);
+  // Hired is final, so only people who stopped earlier can be rejected or withdraw.
+  const path: Stage[] = flow.slice(1, (outcome === 'active' ? reach : Math.min(reach, 5)) + 1);
   if (outcome !== 'active') path.push(outcome);
   for (const to of path) {
     const next = at + (0.3 + rnd() * 4) * DAY;

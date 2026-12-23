@@ -1,0 +1,42 @@
+# Local development services. `npm run dev` runs the apps on your machine against these.
+#   docker compose up -d --wait mongo redis
+#   docker compose --profile scan up -d clamav     real malware scanning (set SCANNER_DRIVER=clamav)
+name: talentflow
+services:
+  mongo:
+    image: mongo:8.0
+    # Transactions only work on a replica set, so this is a set of one.
+    command: ['--replSet', 'rs0', '--bind_ip_all']
+    ports: ['127.0.0.1:27017:27017']
+    volumes: ['mongo:/data/db']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          "try { rs.status().ok } catch { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }; if (!db.hello().isWritablePrimary) quit(1)",
+        ]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    ports: ['127.0.0.1:6379:6379']
+    volumes: ['redis:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      retries: 20
+  clamav:
+    profiles: [scan]
+    image: clamav/clamav:1.4
+    platform: linux/amd64 # Emulated on Apple silicon
+    ports: ['127.0.0.1:3310:3310']
+    volumes: ['clamav:/var/lib/clamav']
+volumes:
+  mongo:
+  redis:
+  clamav:

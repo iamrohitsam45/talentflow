@@ -1,0 +1,48 @@
+# Single-server deployment (see docs/AWS_DEPLOYMENT.md, "Low-cost option"). MongoDB is on Atlas.
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+name: talentflow
+x-app: &app
+  restart: unless-stopped
+  env_file: .env.production
+  environment: &env
+    NODE_ENV: production
+    REDIS_URL: redis://redis:6379
+    QUEUE_DRIVER: bullmq
+    SCANNER_DRIVER: clamav
+    CLAMAV_HOST: clamav
+    TRUST_PROXY_HOPS: 1
+  logging: { driver: json-file, options: { max-size: 10m, max-file: '3' } }
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args: { VITE_AUTH_MODE: clerk, VITE_CLERK_PUBLISHABLE_KEY: '${CLERK_PUBLISHABLE_KEY:?}' }
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    environment: { SITE_ADDRESS: '${SITE_ADDRESS:?}' }
+    volumes: ['caddy:/data']
+    depends_on: [api]
+  api:
+    <<: *app
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: api } }
+    depends_on: { redis: { condition: service_healthy } }
+  worker:
+    <<: *app
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: worker } }
+    stop_grace_period: 60s
+    depends_on: { redis: { condition: service_healthy }, clamav: { condition: service_healthy } }
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    volumes: ['redis:/data']
+    healthcheck: { test: ['CMD', 'redis-cli', 'ping'], interval: 5s, retries: 20 }
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    volumes: ['clamav:/var/lib/clamav']
+volumes:
+  caddy:
+  redis:
+  clamav:

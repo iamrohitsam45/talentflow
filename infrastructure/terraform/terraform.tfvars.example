@@ -1,0 +1,6 @@
+domain_name           = "hire.example.com"
+route53_zone_id       = "Z0000000EXAMPLE"
+github_repository     = "your-name/talentflow-ai"
+clerk_publishable_key = "pk_live_replace_me"
+clerk_frontend_api    = "clerk.hire.example.com"
+alarm_email           = "you@example.com"
